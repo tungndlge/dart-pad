@@ -305,6 +305,8 @@ Future<void> _updateDependenciesFile({
       'lints': 'any',
       for (final package in supportedFlutterPackages) package: 'any',
       for (final package in supportedBasicDartPackages) package: 'any',
+      // pint 'intl': '0.20.2' to prevent conflict version with webos_i18n
+      'intl': '0.20.2',
     },
   );
   joinFile(tempDir, ['pubspec.yaml']).writeAsStringSync(pubspec);

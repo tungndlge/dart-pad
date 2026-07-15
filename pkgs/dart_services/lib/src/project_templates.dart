@@ -52,31 +52,32 @@ class ProjectTemplates {
 
 /// The set of supported Flutter-oriented packages.
 const Set<String> supportedFlutterPackages = {
-  'animated_to',
-  'animations',
-  'creator',
-  'flame',
-  'flame_fire_atlas',
-  'flame_forge2d',
-  'flame_splash_screen',
-  'flame_tiled',
-  'fl_chart',
-  'flutter_adaptive_scaffold',
-  'flutter_bloc',
-  'flutter_hooks',
-  'flutter_map',
-  'flutter_markdown',
-  'flutter_riverpod',
-  'flutter_svg',
-  'go_router',
-  'google_fonts',
-  'google_generative_ai',
-  'hooks_riverpod',
-  'mix',
-  'provider',
-  'shared_preferences',
-  'url_launcher',
-  'video_player',
+  // 'animated_to',
+  // 'animations',
+  // 'creator',
+  // 'flame',
+  // 'flame_fire_atlas',
+  // 'flame_forge2d',
+  // 'flame_splash_screen',
+  // 'flame_tiled',
+  // 'fl_chart',
+  // 'flutter_adaptive_scaffold',
+  // 'flutter_bloc',
+  // 'flutter_hooks',
+  // 'flutter_map',
+  // 'flutter_markdown',
+  // 'flutter_riverpod',
+  // 'flutter_svg',
+  // 'go_router',
+  // 'google_fonts',
+  // 'google_generative_ai',
+  // 'hooks_riverpod',
+  // 'mix',
+  // 'provider',
+  // 'shared_preferences',
+  // 'url_launcher',
+  // 'video_player',
+  'flutter_screenutil'
 };
 
 /// A private package sourced from a git repository.
@@ -101,11 +102,11 @@ class GitPackage {
 /// Pin [GitPackage.ref] to an immutable commit SHA (or tag) so the baked summary
 /// stays in sync with what the template resolves.
 const Map<String, GitPackage> supportedGitPackages = {
-  // '<your_package_name>': GitPackage(
-  //   url: '<https://github.com/you/your_lib.git>',
-  //   ref: '<pinned-commit-sha-or-tag>',
-  //   // path: '<subdir/if/the/package/is/not/at/repo/root>',
-  // ),
+  'elemental': GitPackage(
+    url: 'git@github.com:flutterwidgets/elemental_widgets.git',
+    ref: 'develop',
+    // path: '<subdir/if/the/package/is/not/at/repo/root>',
+  ),
 };
 
 /// The set of packages which indicate that Flutter Web is being used.
