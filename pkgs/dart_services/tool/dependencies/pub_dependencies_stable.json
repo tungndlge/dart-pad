@@ -75,7 +75,7 @@
   "test_core": "0.6.12",
   "timezone": "0.11.1",
   "typed_data": "1.4.0",
-  "uuid": "4.5.3",
+  "uuid": "4.6.0",
   "vector_math": "2.2.0",
   "vm_service": "15.2.0",
   "watcher": "1.2.1",

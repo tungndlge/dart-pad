@@ -10,6 +10,16 @@ import 'project_templates.dart';
 import 'sdk.dart';
 import 'utils.dart';
 
+/// Describes a single font asset entry in a pubspec fonts section.
+///
+/// Each entry specifies the path to the font file and optionally a weight.
+class FontAsset {
+  final String asset;
+  final int? weight;
+
+  const FontAsset({required this.asset, this.weight});
+}
+
 typedef LogFunction = void Function(String);
 
 class ProjectCreator {
@@ -60,13 +70,24 @@ class ProjectCreator {
   }
 
   /// Builds a Flutter project template directory, complete with `pubspec.yaml`,
-  /// `analysis_options.yaml`, and `web/index.html`.
+  /// `analysis_options.yaml`, `web/index.html`, and an `assets/` directory
+  /// copied from the backend package's `assets/` directory.
   Future<void> buildFlutterProjectTemplate() async {
     final projectPath = path.join(_templatesPath, 'flutter_project');
     await Directory(projectPath).create(recursive: true);
     await Directory(path.join(projectPath, 'lib')).create();
     await Directory(path.join(projectPath, 'web')).create();
     await File(path.join(projectPath, 'web', 'index.html')).create();
+
+    // Copy the entire assets/ directory from the backend package to the template.
+    // This includes fonts/ and any other assets that should be bundled.
+    final sourceAssets = Directory(path.join(
+      Directory.current.path, 'assets',
+    ));
+    final targetAssets = Directory(path.join(projectPath, 'assets'));
+    if (sourceAssets.existsSync()) {
+      await _copyDirectory(sourceAssets, targetAssets);
+    }
 
     final dependencies = _dependencyVersions({
       ...supportedBasicDartPackages,
@@ -78,6 +99,25 @@ class ProjectCreator {
         dartLanguageVersion: _dartLanguageVersion,
         dependencies: dependencies,
         gitDependencies: supportedGitPackages,
+        assets: ['assets/'],
+        fonts: {
+          'Limestone Icons': [
+            const FontAsset(asset: 'assets/fonts/Limestone_Icons.ttf'),
+          ],
+          'LG Smart UI': [
+            const FontAsset(asset: 'assets/fonts/LG_Smart_UI-Regular.ttf'),
+            const FontAsset(asset: 'assets/fonts/LG_Smart_UI-SemiBold.ttf', weight: 600),
+          ],
+          'LG Smart UI Light': [
+            const FontAsset(asset: 'assets/fonts/LG_Smart_UI-Light.ttf', weight: 300),
+          ],
+          'LG Smart UI SemiBold': [
+            const FontAsset(asset: 'assets/fonts/LG_Smart_UI-SemiBold.ttf'),
+          ],
+          'LG Smart UI Bold': [
+            const FontAsset(asset: 'assets/fonts/LG_Smart_UI-Bold.ttf', weight: 700),
+          ],
+        },
       ),
     );
 
@@ -107,6 +147,20 @@ class ProjectCreator {
     File(
       path.join(projectPath, 'analysis_options.yaml'),
     ).writeAsStringSync(_createAnalysisOptionsContents());
+  }
+
+  /// Recursively copies the contents of [source] directory into [target].
+  Future<void> _copyDirectory(Directory source, Directory target) async {
+    await target.create(recursive: true);
+    await for (final entity in source.list()) {
+      if (entity is File) {
+        final relativePath = path.relative(entity.path, from: source.path);
+        await entity.copy(path.join(target.path, relativePath));
+      } else if (entity is Directory) {
+        final relativePath = path.relative(entity.path, from: source.path);
+        await _copyDirectory(entity, Directory(path.join(target.path, relativePath)));
+      }
+    }
   }
 
   String _createAnalysisOptionsContents() {
@@ -148,6 +202,8 @@ String createPubspec({
   required String dartLanguageVersion,
   Map<String, String> dependencies = const {},
   Map<String, GitPackage> gitDependencies = const {},
+  Map<String, List<FontAsset>> fonts = const {},
+  List<String> assets = const [],
 }) {
   var content =
       '''
@@ -177,6 +233,32 @@ dependencies:
       content += '      path: ${git.path}\n';
     }
   });
+
+  if (includeFlutterWeb) {
+    content += '''
+flutter:
+  uses-material-design: true
+''';
+    if (assets.isNotEmpty) {
+      content += '  assets:\n';
+      for (final asset in assets) {
+        content += '    - $asset\n';
+      }
+    }
+    if (fonts.isNotEmpty) {
+      content += '  fonts:\n';
+      fonts.forEach((family, fontAssets) {
+        content += '    - family: $family\n';
+        content += '      fonts:\n';
+        for (final fontAsset in fontAssets) {
+          content += '        - asset: ${fontAsset.asset}\n';
+          if (fontAsset.weight != null) {
+            content += '          weight: ${fontAsset.weight}\n';
+          }
+        }
+      });
+    }
+  }
 
   return content;
 }

@@ -104,7 +104,7 @@ class GitPackage {
 const Map<String, GitPackage> supportedGitPackages = {
   'elemental': GitPackage(
     url: 'git@github.com:flutterwidgets/elemental_widgets.git',
-    ref: 'develop',
+    ref: '1.0.0-rc.2',
     // path: '<subdir/if/the/package/is/not/at/repo/root>',
   ),
 };
