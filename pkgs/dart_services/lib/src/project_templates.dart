@@ -77,7 +77,7 @@ const Set<String> supportedFlutterPackages = {
   // 'shared_preferences',
   // 'url_launcher',
   // 'video_player',
-  'flutter_screenutil'
+  'flutter_screenutil',
 };
 
 /// A private package sourced from a git repository.
@@ -104,8 +104,13 @@ class GitPackage {
 const Map<String, GitPackage> supportedGitPackages = {
   'elemental': GitPackage(
     url: 'git@github.com:flutterwidgets/elemental_widgets.git',
-    ref: '1.0.0-rc.2',
+    ref: 'e26c14b08830a1d60bdad86418dc71f0df37c7ac',
     // path: '<subdir/if/the/package/is/not/at/repo/root>',
+  ),
+  'elemental_video': GitPackage(
+    url: 'git@github.com:flutterwidgets/elemental_widgets.git',
+    ref: 'e26c14b08830a1d60bdad86418dc71f0df37c7ac',
+    path: 'packages/elemental_video',
   ),
 };
 
